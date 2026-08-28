@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chasco Crush Confession</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #173b70;
+    background:
+      linear-gradient(rgba(210,225,242,.90), rgba(130,164,202,.88)),
+      radial-gradient(circle at 15% 10%, #fff 0 2px, transparent 3px),
+      #9eb8d5;
+    background-size: auto, 26px 26px, auto;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .12;
+    background:
+      linear-gradient(90deg, transparent 48%, #173b70 49% 51%, transparent 52%);
+    background-size: 90px 90px;
+  }
+  .page {
+    width: min(900px, 94%);
+    margin: 20px auto 50px;
+    border: 7px solid #173b70;
+    border-radius: 4px;
+    padding: 18px 16px 28px;
+    background: rgba(226,238,249,.55);
+    box-shadow: 0 10px 30px rgba(23,59,112,.25);
+  }
+  .greek-border {
+    border: 5px solid #173b70;
+    padding: 22px 20px 14px;
+    background: rgba(255,255,255,.28);
+    position: relative;
+    overflow: hidden;
+  }
+  .greek-border::before,
+  .greek-border::after {
+    content: "▣ ─ ▣ ─ ▣ ─ ▣ ─ ▣ ─ ▣ ─ ▣ ─ ▣ ─ ▣ ─ ▣";
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #173b70;
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+  .greek-border::before { top: 2px; }
+  .greek-border::after { bottom: 0; }
+
+  header {
+    text-align: center;
+    padding: 28px 10px 32px;
+    position: relative;
+  }
+  .helmet, .shield {
+    position: absolute;
+    font-size: 78px;
+    top: 30px;
+    opacity: .9;
+  }
+  .helmet { left: 18px; }
+  .shield { right: 18px; }
+  h1 {
+    margin: 18px 70px 12px;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 8vw, 70px);
+    line-height: .95;
+    letter-spacing: 2px;
+    color: #12396f;
+    text-shadow: 1px 2px 0 #fff;
+  }
+  .notice {
+    display: inline-block;
+    background: #12396f;
+    color: white;
+    padding: 12px 25px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 17px;
+    clip-path: polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%);
+  }
+
+  form { margin-top: 12px; }
+  .card {
+    background: rgba(255,255,255,.96);
+    border: 1px solid #c8d2df;
+    border-radius: 15px;
+    padding: 25px 30px;
+    margin: 15px 0;
+    box-shadow: 0 3px 9px rgba(30,65,105,.12);
+  }
+  label, legend {
+    font-size: 23px;
+    font-weight: 500;
+    color: #12396f;
+  }
+  .required { color: #b52e2e; }
+  input[type="text"], textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 2px dotted #aaa;
+    outline: none;
+    padding: 16px 4px 9px;
+    font-size: 18px;
+    color: #222;
+    background: transparent;
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 22px 0;
+    color: #222;
+    font-size: 19px;
+    cursor: pointer;
+  }
+  .choice input {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border: 4px solid #9aa2aa;
+    border-radius: 50%;
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .choice input:checked {
+    border-color: #17427b;
+  }
+  .choice input:checked::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #17427b;
+    position: absolute;
+    left: 4px;
+    top: 4px;
+  }
+  .submit-wrap { text-align: center; padding: 8px 0 20px; }
+  button {
+    border: 0;
+    border-radius: 10px;
+    background: #12396f;
+    color: white;
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #09244a;
+  }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #09244a; }
+  #message {
+    display: none;
+    margin: 15px auto;
+    max-width: 600px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    color: #12396f;
+  }
+  footer {
+    text-align: center;
+    color: #12396f;
+    font-size: 13px;
+    margin-top: 15px;
+  }
+  @media (max-width: 650px) {
+    .page { width: 97%; padding: 8px; }
+    .greek-border { padding: 12px 8px; }
+    .helmet, .shield { display: none; }
+    h1 { margin: 18px 5px 12px; font-size: 43px; }
+    .card { padding: 22px 20px; }
+    label, legend { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="greek-border">
+    <header>
+      <div class="helmet">⚔️</div>
+      <div class="shield">🛡️</div>
+      <h1>CRUSH<br>CONFESSION</h1>
+      <div class="notice">THIS IS ONLY FOR<br>CHASCO MIDDLE SCHOOL 6-8</div>
+    </header>
+
+    <form id="confessionForm">
+      <section class="card">
+        <label>Who do you like? (Put a First and Last name) <span class="required">*</span></label>
+        <input type="text" name="crush" required placeholder="First and Last name">
+      </section>
+
+      <section class="card">
+        <fieldset>
+          <legend>What grade are you in? <span class="required">*</span></legend>
+          <label class="choice"><input type="radio" name="yourGrade" value="6th" required> 6th</label>
+          <label class="choice"><input type="radio" name="yourGrade" value="7th"> 7th</label>
+          <label class="choice"><input type="radio" name="yourGrade" value="8th"> 8th</label>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <fieldset>
+          <legend>What grade is your crush in? <span class="required">*</span></legend>
+          <label class="choice"><input type="radio" name="crushGrade" value="6th" required> 6th</label>
+          <label class="choice"><input type="radio" name="crushGrade" value="7th"> 7th</label>
+          <label class="choice"><input type="radio" name="crushGrade" value="8th"> 8th</label>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <label>Why do you like them? <span class="required">*</span></label>
+        <textarea name="why" required placeholder="Tell us why..."></textarea>
+      </section>
+
+      <section class="card">
+        <label>Do you guys have classes together? <span class="required">*</span></label>
+        <input type="text" name="classes" required placeholder="yes / no">
+      </section>
+
+      <section class="card">
+        <label>What do you want this person to know about you?</label>
+        <textarea name="about" placeholder="Write something you'd want them to know..."></textarea>
+      </section>
+
+      <section class="card">
+        <label>Do you think they also have feelings for you?</label>
+        <input type="text" name="feelings" placeholder="yes / no / maybe">
+      </section>
+
+      <div class="submit-wrap">
+        <button type="submit">Submit Confession ⚔️</button>
+        <div id="message">Your confession was submitted on this device for demo purposes.</div>
+      </div>
+    </form>
+    <footer>Greek-themed student confession form • Chasco Middle School • Grades 6–8 • Local-only storage</footer>
+  </div>
+</div>
+
+<section class="card" id="adminPanel" style="display:none;">
+  <h2 style="margin-top:0;color:#12396f;">Private Confession List</h2>
+  <p style="color:#555;font-size:14px;">
+    Stored only in this browser. This is local storage, not a secure online database.
+    Anyone who can use this browser/device may be able to access the list.
+  </p>
+  <div id="confessionList"></div>
+  <button type="button" id="clearAll" style="background:#7b1e1e;margin-top:12px;">Delete All</button>
+</section>
+
+<script>
+const STORAGE_KEY = "chasco_crush_confessions_v1";
+
+function getConfessions() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+
+function saveConfessions(items) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+function renderList() {
+  const list = getConfessions();
+  const box = document.getElementById("confessionList");
+  if (!list.length) {
+    box.innerHTML = '<p style="color:#666;">No saved confessions yet.</p>';
+    return;
+  }
+  box.innerHTML = list.map((c, i) => `
+    <div style="border:1px solid #ccd5e0;border-radius:10px;padding:14px;margin:10px 0;background:#f8fbff;">
+      <strong>${escapeHtml(c.crush)}</strong> · ${escapeHtml(c.yourGrade)} → ${escapeHtml(c.crushGrade)}
+      <p><b>Why:</b> ${escapeHtml(c.why)}</p>
+      <p><b>Classes together:</b> ${escapeHtml(c.classes)}</p>
+      <p><b>They should know:</b> ${escapeHtml(c.about || "—")}</p>
+      <p><b>Mutual feelings?</b> ${escapeHtml(c.feelings || "—")}</p>
+      <small>${new Date(c.createdAt).toLocaleString()}</small>
+      <button type="button" onclick="deleteOne(${i})" style="float:right;padding:7px 12px;font-size:13px;">Delete</button>
+    </div>
+  `).join("");
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[ch]));
+}
+
+function deleteOne(index) {
+  const list = getConfessions();
+  list.splice(index, 1);
+  saveConfessions(list);
+  renderList();
+}
+
+document.getElementById("confessionForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const data = new FormData(this);
+  const confession = {
+    crush: data.get("crush"),
+    yourGrade: data.get("yourGrade"),
+    crushGrade: data.get("crushGrade"),
+    why: data.get("why"),
+    classes: data.get("classes"),
+    about: data.get("about"),
+    feelings: data.get("feelings"),
+    createdAt: new Date().toISOString()
+  };
+  const list = getConfessions();
+  list.push(confession);
+  saveConfessions(list);
+  this.reset();
+  const msg = document.getElementById("message");
+  msg.textContent = "Confession saved privately on this device.";
+  msg.style.display = "block";
+  msg.scrollIntoView({behavior:"smooth", block:"center"});
+});
+
+// Simple local admin access. This is NOT a security boundary.
+const adminBtn = document.createElement("button");
+adminBtn.type = "button";
+adminBtn.textContent = "View Private List";
+adminBtn.style.cssText = "margin:10px auto 0;display:block;padding:9px 16px;font-size:13px;";
+adminBtn.addEventListener("click", () => {
+  const code = prompt("Enter the local admin code:");
+  if (code === "CHASCO-ADMIN") {
+    document.getElementById("adminPanel").style.display = "block";
+    renderList();
+    document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+  } else if (code !== null) {
+    alert("Incorrect code.");
+  }
+});
+document.querySelector(".submit-wrap").appendChild(adminBtn);
+
+document.getElementById("clearAll").addEventListener("click", () => {
+  if (confirm("Delete every saved confession from this browser?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    renderList();
+  }
+});
+</script>
+</body>
+</html>
